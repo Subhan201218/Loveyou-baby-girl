@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8dce6" />
+  <meta name="description" content="A little universe made with love, from Zensei to Yukii." />
+  <title>Yukii × Zensei — A Little Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Yukii and Zensei home"><span class="brand-mark">♡</span> Y <i>×</i> Z</a>
+    <a class="top-link" href="#notes">little love notes <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section-pad" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE UNIVERSE, JUST FOR YOU</p>
+        <h1>Somewhere<br>between <em>stars</em><br>and <em>you.</em></h1>
+        <p class="hero-sub">A tiny corner of the internet where every little thing says what Zensei sometimes can't put into words.</p>
+        <a class="pill-button" href="#story">Take a little journey <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="A glowing pink 3D heart floating among stars">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="sparkle s1">✦</div><div class="sparkle s2">✧</div><div class="sparkle s3">✦</div>
+        <div class="heart-stage"><canvas id="heart-canvas"></canvas><div class="heart-fallback">♥</div></div>
+        <div class="floating-tag tag-top">made with love</div>
+        <div class="floating-tag tag-bottom">for Yukii ♡</div>
+      </div>
+      <div class="scroll-cue"><span></span> SCROLL SLOWLY</div>
+    </section>
+
+    <section class="story section-pad" id="story">
+      <div class="section-kicker reveal">01 / THE LITTLE THINGS</div>
+      <div class="story-grid">
+        <div class="story-heading reveal"><h2>Out of all<br>the <em>people,</em><br>it's always you.</h2></div>
+        <div class="story-copy reveal"><p class="large-copy">Yukii, you make ordinary days feel like something worth remembering.</p><p>It's in the little things — your laugh, the way you see the world, and how even a simple conversation can become the best part of my day.</p><p>I don't need every moment to be perfect. I just want the honest, silly, everyday moments with you.</p><div class="signature">— Zensei <span>♡</span></div></div>
+      </div>
+      <div class="marquee" aria-hidden="true"><div>YOU ARE MY FAVOURITE NOTIFICATION <span>♡</span> YOU ARE MY FAVOURITE NOTIFICATION <span>♡</span> YOU ARE MY FAVOURITE NOTIFICATION <span>♡</span></div></div>
+    </section>
+
+    <section class="memory-section section-pad" id="memories">
+      <div class="section-kicker reveal">02 / A FEW REASONS</div>
+      <h2 class="center-heading reveal">If I had to choose<br><em>again...</em></h2>
+      <div class="memory-stage">
+        <article class="memory-card card-a reveal"><span class="card-number">01</span><span class="card-icon">☁</span><h3>Your kindness</h3><p>The way you care makes the world feel a little softer.</p></article>
+        <article class="memory-card card-b reveal"><span class="card-number">02</span><span class="card-icon">✧</span><h3>Your smile</h3><p>One smile from you can turn a whole day around.</p></article>
+        <article class="memory-card card-c reveal"><span class="card-number">03</span><span class="card-icon">♡</span><h3>Being yourself</h3><p>No pretending, no perfection. Just you — and that's my favourite.</p></article>
+      </div>
+      <p class="tiny-note">Not a complete list. I could keep going. ♡</p>
+    </section>
+
+    <section class="notes-section section-pad" id="notes">
+      <div class="section-kicker reveal">03 / OPEN WHENEVER YOU WANT</div>
+      <div class="notes-intro reveal"><div><h2>Little notes,<br><em>big feelings.</em></h2><p>Tap a note. Let it fall. Keep the words.</p></div><div class="note-counter"><span id="opened-count">0</span><small> / 6 opened</small></div></div>
+      <div class="note-world" id="note-world">
+        <div class="floor-glow"></div>
+        <button class="sticky-note note-1" data-note="0" aria-label="Open love note one"><span class="tape"></span><small>FOR YOU, YUKII</small><strong>You make<br>my day.</strong><span class="note-heart">♡</span></button>
+        <button class="sticky-note note-2" data-note="1" aria-label="Open love note two"><span class="tape"></span><small>A LITTLE REMINDER</small><strong>You're more<br>than enough.</strong><span class="note-heart">✧</span></button>
+        <button class="sticky-note note-3" data-note="2" aria-label="Open love note three"><span class="tape"></span><small>MY FAVOURITE</small><strong>It's always<br>you.</strong><span class="note-heart">♡</span></button>
+        <button class="sticky-note note-4" data-note="3" aria-label="Open love note four"><span class="tape"></span><small>ON THE BUSY DAYS</small><strong>I'm cheering<br>for you.</strong><span class="note-heart">☁</span></button>
+        <button class="sticky-note note-5" data-note="4" aria-label="Open love note five"><span class="tape"></span><small>JUST BECAUSE</small><strong>I'm glad<br>it's you.</strong><span class="note-heart">♡</span></button>
+        <button class="sticky-note note-6" data-note="5" aria-label="Open love note six"><span class="tape"></span><small>FROM ZENSEI</small><strong>Always<br>in my heart.</strong><span class="note-heart">✦</span></button>
+        <div class="floor-label">THE LITTLE THINGS WE KEEP <span>♡</span></div>
+      </div>
+      <p class="notes-hint">Psst… tap every note. They have something to tell you.</p>
+    </section>
+
+    <section class="letter-section section-pad">
+      <div class="letter-card reveal">
+        <div class="letter-top"><span>A LETTER FOR YUKII</span><span>♡ &nbsp; 01 / 01</span></div>
+        <div class="letter-content"><p class="letter-dear">Dear Yukii,</p><p>I hope you never forget how appreciated you are. You don't have to do anything extraordinary to matter to me. You being you is already something special.</p><p>When life gets loud, I hope you remember that someone is quietly rooting for you, celebrating your wins, and wishing you peace on the difficult days.</p><p>Thank you for being part of my story. If I could leave one thought with you, it would be this: you are loved, you are valued, and you deserve all the gentle happiness life can bring.</p><p class="letter-sign">With all my love,<br><em>Zensei</em> ♡</p></div>
+        <div class="letter-stamp">Y<br><span>♡</span><br>Z</div>
+      </div>
+    </section>
+
+    <section class="ending section-pad">
+      <div class="ending-heart" aria-hidden="true">♡</div>
+      <p class="eyebrow">THAT'S THE WHOLE SECRET</p>
+      <h2>My favourite<br><em>place</em> is with you.</h2>
+      <p class="ending-sub">No matter how many pages this little website has,<br>the message stays the same.</p>
+      <div class="final-line">Zensei <span>♡</span> Yukii</div>
+      <a href="#home" class="back-top">BACK TO THE TOP ↑</a>
+    </section>
+  </main>
+
+  <div class="note-modal" id="note-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-paper"><button class="modal-close" data-close aria-label="Close note">×</button><span class="modal-flower">✿</span><p class="modal-label">A NOTE FROM ZENSEI</p><h2 id="modal-title">For Yukii</h2><p id="modal-message"></p><span class="modal-sign">— Zensei ♡</span></div>
+  </div>
+  <footer><span>MADE WITH ♡ FOR YUKII</span><span>Y × Z · ALWAYS A LITTLE MAGIC</span></footer>
+</body>
+</html>
